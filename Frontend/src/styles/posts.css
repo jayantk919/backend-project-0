@@ -1,0 +1,201 @@
+@layer tokens {
+  :root {
+    --bg: #0b0b0c;
+    --card: #121214;
+    --text: #eaeaec;
+    --muted: #a5a6ab;
+    --line: #242428;
+    --primary: #4f8cff;
+    --radius: 14px;
+    --space-1: 8px;
+    --space-2: 12px;
+    --space-3: 16px;
+    --space-4: 20px;
+    --space-5: 24px;
+    --space-6: 28px;
+    --shadow: 0 6px 22px rgba(0,0,0,0.25);
+    --focus: 2px solid #7aa2ff;
+    --font-s: clamp(12px, 0.85rem, 14px);
+    --font-m: clamp(14px, 1rem, 16px);
+    --font-l: clamp(16px, 1.125rem, 18px);
+  }
+}
+
+.posts {
+  max-width: 980px;
+  margin: var(--space-6) auto;
+  padding: 0 var(--space-3);
+}
+
+.posts__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.posts__title {
+  font-size: var(--font-l);
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+
+.posts__toolbar {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.input {
+  background: var(--line);
+  border: 1.5px solid var(--line);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-m);
+  outline: none;
+  min-height: 40px;
+}
+.input:focus-visible { border-color: var(--primary); outline: var(--focus); }
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+@media (min-width: 540px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 900px) {
+  .grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.post {
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.post__media {
+  aspect-ratio: 1 / 1; /* square thumb like IG */
+  background: #0f0f11;
+  position: relative;
+  overflow: hidden;
+}
+
+.post__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.post__body {
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.post__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.post__avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--line);
+  flex: 0 0 auto;
+}
+
+.post__author {
+  font-size: var(--font-m);
+  font-weight: 600;
+}
+
+.post__caption {
+  color: var(--text);
+  font-size: var(--font-m);
+  line-height: 1.45;
+}
+
+.post__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding: var(--space-2) var(--space-3);
+}
+
+.post__actions {
+  display: flex; gap: 10px;
+}
+
+.icon-btn {
+  background: transparent;
+  border: none;
+  color: var(--text);
+  padding: 8px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.icon-btn:focus-visible { outline: var(--focus); }
+.icon-btn:hover { color: var(--primary); }
+
+.post__stats {
+  color: var(--muted);
+  font-size: var(--font-s);
+}
+
+/* Empty state */
+.empty {
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--space-6);
+  text-align: center;
+  color: var(--muted);
+}
+
+/* Skeletons */
+.skel {
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.skel__media {
+  aspect-ratio: 1/1;
+  background: linear-gradient(90deg, #121214 0%, #1a1a1f 50%, #121214 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.3s infinite linear;
+}
+.skel__body { padding: var(--space-3); display: grid; gap: var(--space-2); }
+.skel__line { height: 12px; border-radius: 8px; background: #1b1b1e; }
+.skel__line.w60 { width: 60%; }
+.skel__line.w80 { width: 80%; }
+.skel__line.w40 { width: 40%; }
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Pagination (UI only) */
+.pagination {
+  display: flex; justify-content: center; gap: 8px; margin-top: var(--space-4);
+}
+.page-btn {
+  background: transparent; color: var(--text);
+  border: 1.5px solid var(--line);
+  padding: 8px 12px; border-radius: 10px; cursor: pointer;
+}
+.page-btn[aria-current="page"], .page-btn:hover {
+  border-color: var(--primary); color: var(--primary);
+}
