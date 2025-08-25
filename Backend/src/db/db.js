@@ -1,7 +1,7 @@
 const mongoose = require('mongoose')
-
+require('dotenv').config()
 function connectDb (){
-    mongoose.connect('mongodb+srv://Jayant:CRazb6fIO1XiEN4M@cluster0.xgzdge0.mongodb.net/cosmos').then(()=>{
+    mongoose.connect(process.env.MONGO_URI).then(()=>{
         console.log('Connected to Database')        
     })
 }

@@ -1,9 +1,10 @@
 var ImageKit = require("imagekit");
+require('dotenv').config()
 
 var imagekit = new ImageKit({
-    publicKey : "public_acBtKDbzKEjD03Ar1CBKiMfCPPY=",
-    privateKey : "private_EhK75yCJTXtap0+GAoyW59zbM/o=",
-    urlEndpoint : "https://ik.imagekit.io/heroKodrLab"
+    publicKey : process.env.publicKey,
+    privateKey : process.env.privateKey,
+    urlEndpoint : process.env.urlEndpoint
 });
 
 function uploadFile(file, fileName){
